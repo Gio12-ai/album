@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Notre Petit Album (SURPRISEEE !!)</title>
+
+    <!--
+        ==== STYLE CSS ====
+        Tout ce qui rend le site joli : couleurs, boutons, pages, cartes, etc.
+    -->
+    <style>
+
+        /* Style global du site (couleur de fond, police, etc.) */
+        body {
+            background: #FFEFF5; /* Fond pastel rose */
+            font-family: "Arial Rounded MT", sans-serif; /* Police douce/mignonne */
+            margin: 0; /* Enlève le marging par défaut du navigateur */
+            text-align: center; /* Centre le texte par défaut */
+        }
+
+        /* Conteneur principal pour chaque "page" */
+        .container {
+            padding: 40px; /* Espace autour du contenu */
+        }
+
+        /* Titres */
+        h1 {
+            font-size: 40px;
+            color: #ff6fa8; /* Rose vif */
+            margin-bottom: 10px;
+        }
+
+        /* Textes */
+        p {
+            color: #555; /* Gris doux */
+            font-size: 18px;
+        }
+
+        /* Style des boutons (liens qui ressemblent à des boutons) */
+        .btn {
+            display: inline-block; /* Pour que le padding fonctionne */
+            margin-top: 25px;
+            padding: 12px 25px;
+            background: #ff6fa8;
+            color: white;
+            border-radius: 25px; /* Bords arrondis */
+            text-decoration: none; /* Enlève le soulignement du lien */
+            font-size: 18px;
+            transition: 0.2s; /* Animation quand on survole */
+            cursor: pointer; /* Petite main quand on survole */
+        }
+
+        /* Effet quand la souris passe sur le bouton */
+        .btn:hover {
+            background: #ff4c90;
+        }
+
+        /*
+            ==== GESTION DES "PAGES" ====
+            Le site contient plusieurs "pages" dans le même fichier.
+            On les affiche ou cache avec JS en changeant display.
+        */
+
+        .album-page {
+            display: none; /* Caché par défaut */
+        }
+
+        .visible {
+            display: block; /* Affiché */
+        }
+
+        /*
+            Carte blanche au centre : donne un style album/mignon
+        */
+        .card {
+            max-width: 500px; /* Largeur maximale */
+            margin: 30px auto; /* Centre horizontalement */
+            background: white;
+            padding: 25px;
+            border-radius: 15px; /* Coins arrondis */
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1); /* Petite ombre */
+        }
+                /* ===== TIMELINE ===== */
+
+        /* Conteneur vertical de la timeline */
+        .timeline {
+            position: relative;
+            margin: 20px 0;
+            padding-left: 30px;
+        }
+
+        /* Ligne verticale */
+        .timeline::before {
+            content: "";
+            position: absolute;
+            left: 10px;
+            top: 0;
+            bottom: 0;
+            width: 3px;
+            background: #ffb6d2; /* rose clair */
+            border-radius: 5px;
+        }
+
+        /* ===== TIMELINE ITEM AVEC PHOTO ===== */
+        .timeline-item {
+            position: relative;
+            display: flex;              /* Photo + texte côte à côte */
+            align-items: flex-start;
+            gap: 15px;                  /* Espace entre photo et texte */
+            margin-bottom: 25px;
+            text-align: left;
+        }
+
+        /* Ajuste la position du petit emoji */
+        .timeline-item::before {
+            content: "💗";
+            position: absolute;
+            left: -38px;
+            top: 8px;
+            font-size: 18px;
+        }
+
+        /* Titre de l’événement */
+        .timeline-item h3 {
+            margin: 0;
+            font-size: 18px;
+            color: #ff6fa8;
+        }
+
+        /* Description */
+        .timeline-item p {
+            margin: 5px 0 0;
+            font-size: 15px;
+            color: #555;
+        }
+        
+        .timeline-photo {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid #ff6fa8;
+            flex-shrink: 0; /* Empêche la photo de rétrécir */
+        }
+
+        /* Petit effet spécial anniversaire */
+        #page3 h1 {
+            animation: pop 1s ease-in-out;
+        }
+
+        @keyframes pop {
+            0% { transform: scale(0.9); opacity: 0; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        /* ===== BONUS MOBILE ===== */
+        @media (max-width: 480px) {
+            .timeline-item {
+                gap: 10px; /* Réduit l’espace photo / texte */
+            }
+
+            .timeline-photo {
+                width: 40px;
+                height: 40px; /* Photos un peu plus petites sur téléphone */
+            }
+
+            h1 {
+                font-size: 28px; /* Titres plus petits sur mobile */
+            }
+
+            .container {
+                padding: 20px; /* Moins de padding sur petit écran */
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!--
+        ==== PAGE D’ACCUEIL ====
+        C'est la première page visible quand on lance le site.
+        Elle a la classe "visible", ce qui la montre.
+    -->
+    <div id="home" class="container visible">
+        <h1>Pour Mi Bibi ❤️</h1>
+        <p>
+            Un petit album pour te montrer à quel point tu comptes.
+        </p>
+
+        <!-- 
+            Le bouton appelle la fonction showPage('page1')
+            → ça affiche la page avec l'id "page1"
+        -->
+        <a class="btn" onclick="showPage('page1')">Ouvrir l’album</a>
+    </div>
+
+    <!--
+        ==== PAGE ALBUM 1 ====
+        Première page de l’album, cachée au départ.
+    -->
+    <div id="page1" class="container album-page">
+
+        <!-- Carte blanche -->
+        <div class="card">
+            <h1>Notice 💕</h1>
+
+            <p>
+                <!-- Texte simple et mignon -->
+                C'est pas grand-chose mais j’ai créé ce mini-album parce que tu mérites quelque chose d’aussi adorable que toi.
+                <br><br>
+                Je vais essayer de pas faire long au cas où. (je peux pas mieux faire encore là en plus)👀
+            </p>
+
+            <!-- Petite note humoristique -->
+            <p style="font-size:14px; color:#888;">
+                ⚠️ Je t'ai dit que l'attente en vaudra la peine.
+            </p>
+        </div>
+
+        <!-- Bouton retour vers l’accueil -->
+        <a class="btn" onclick="showPage('home')">Retour</a>
+        <a class="btn" onclick="showPage('page2')">Voir notre timeline 💕</a>
+    </div>
+    <!--
+        ==== PAGE TIMELINE ====
+        Une page qui raconte votre histoire étape par étape
+    -->
+    <div id="page2" class="container album-page">
+
+        <div class="card">
+            <h1>Notre timeline (Projet reconstruction) 💕</h1>
+
+            <!-- Conteneur de la timeline -->
+            <div class="timeline">
+
+                <!-- Événement 1 -->
+                <div class="timeline-item">
+                    <img src="images/photo1.jpg" class="timeline-photo" alt="Année du renouveau">
+                    <div>
+                        <h3>Début d'année (dernière)</h3>
+                        <p>Le début d'année a été vraiment particulière pour nous, dans tous les sens du terme je dirais, ça a commencé tellement fort, on a prit un coup vraiment dur. Malgré tout on a décidé de continuer l'aventure ensemble.</p>
+                    </div>
+
+                </div>
+
+                <!-- Événement 2 -->
+                <div class="timeline-item">
+                    <img src="images/photo2.jpg" class="timeline-photo" alt="Milieu d'année">
+                    <div>
+                        <h3>2025</h3>
+                        <p>L'année de notre reconstruction. Une année remplie de haut et de bas mais surtout un début qui marquera à jamais la suite de notre relation. Ici, on se laisse la chance de continuer notre aventure ensemble, de retracer notre parcours et de vivre ce happy ending qu'on mérite !</p>
+                    </div>
+                </div>
+
+                <!-- Événement 3 -->
+                <div class="timeline-item">
+                    <img src="images/photo3.jpg" class="timeline-photo" alt="Moment clé">
+                    <div>
+                        <h3>Notre Happy Ending !</h3>
+                        <p>PARRRRSS NEGATIVITEEEEEE ! SORRRSS DE CE COOORRPPSS !</p>
+                        <p>Blague à part, je peux t'assurer qu'on aura cette vie de rêve qu'on mérite à deux. Toi et moi, pépère, heureux, main dans la main, ensemble jusqu'à ce que The mort mette son nez.</p>
+                    </div>
+                </div>
+
+                <!-- Événement 4 -->
+                <div class="timeline-item">
+                    <img src="images/photo4.jpg" class="timeline-photo" alt="Aujourd’hui">
+                    <div>
+                        <h3>Aujourd’hui</h3>
+                        <p>Toujours in love de la magnifique et merveilleuse personne que tu es.</p>
+                        <p>Notre situation, bien que compliquée dernièrement reste la meilleure et la plus précieuse chose que je possède, et ce sera toujours la cas. Je sais que c'est pas facile tout ça, mais je suis certain que tant qu'on essaye comme on le fait tout s'arrangera. Tant qu'on est enclin à mettre de notre personne, à s'aimer, à se soutenir, à s'écouter comme on le fait si bien tout sera atteignable pour nous, je te le promets sur ce que j'ai de plus cher.</p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+        
+        <!-- Boutons de navigation -->
+        <a class="btn" onclick="showPage('page1')">Retour</a>
+        <br>
+        <a class="btn" onclick="showPage('home')">Accueil</a>
+        <a class="btn" onclick="showPage('page3')">Une dernière surprise 🎁</a>
+    </div>
+
+    <!--
+        ==== PAGE ANNIVERSAIRE ====
+        Dernière page de l’album
+    -->
+    <div id="page3" class="container album-page">
+
+        <div class="card">
+            <h1>Joyeux anniversaire Mi Bibi !!! 🎂❤️</h1>
+
+            <p>
+                IIIITTT'SSS TIIIIIMMEEEEEEE !!!
+                Aujourd’hui, c’est un jour très spécial.
+                <br><br>
+                Pas seulement parce que tu prends un an de plus ! 
+                <br><br>
+                Mais surtout parce que You is **You**, You existes, You here with me.
+            </p>
+
+            <p>
+                Merci d'être toi, la personne merveilleuse que tu es, bien que chiante parfois, mais qui n'en reste pas moins magnifique.
+                <br>
+                Merci aussi pour tous les moments qu’on partage.
+                <br><br>
+                J’espère que cette nouvelle année t’apportera
+                autant de bonheur que tu m’en donnes chaque jour. (Malgré les turbulences subies la plupart de temps, nos moments restent présents)
+                <br><br>
+                Je sais que tu fais de ton mieux pour tout ça et que c'est pas facile à gérer, je le comprends et je ne cesserai de te soutenir sur tout ce qu'on fait ake,
+                que ce soit pour nous ou en dehors de nous.
+            </p>
+
+            <p style="margin-top:20px;">
+                💖 Je te souhaite encore un anniversaire rempli d’amour,
+                de rires, et de petites surprises. (it's waiting for U !)
+            </p>
+
+            <p style="font-size:14px; color:#888; margin-top:15px;">
+                (PS : oui, ce site est aussi une surprise 😏)
+            </p>
+        </div>
+
+        <!-- Navigation -->
+        <a class="btn" onclick="showPage('page2')">Retour</a>
+        <br>
+        <a class="btn" onclick="showPage('home')">Revoir l’album</a>
+    </div>
+
+    <!--
+        ==== SCRIPT JAVASCRIPT ====
+        Gère le changement entre les "pages".
+        Très simple : cache toutes les pages, puis montre celle choisie.
+    -->
+    <script>
+
+        function showPage(id) {
+
+            // 1) On récupère toutes les "pages" .container
+            document.querySelectorAll('.container').forEach(div => {
+                div.classList.remove('visible'); // On les cache
+            });
+
+            // 2) On ajoute "visible" à la bonne page
+            document.getElementById(id).classList.add('visible');
+        }
+
+    </script>
+
+</body>
+</html>
